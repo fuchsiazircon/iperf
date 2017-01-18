@@ -174,16 +174,17 @@ delay(int us)
 }
 #endif
 
-
+// TODO(anmittal): change code back to c5147b68e305b8cdcb59eac6c538a56fe460455c
+// once getrusage is supported
 void
 cpu_util(double pcpu[3])
 {
     static struct timeval last;
     static clock_t clast;
-    static struct rusage rlast;
+    static struct timespec rlast;
     struct timeval temp;
     clock_t ctemp;
-    struct rusage rtemp;
+    struct timespec rtemp;
     double timediff;
     double userdiff;
     double systemdiff;
@@ -191,20 +192,20 @@ cpu_util(double pcpu[3])
     if (pcpu == NULL) {
         gettimeofday(&last, NULL);
         clast = clock();
-	getrusage(RUSAGE_SELF, &rlast);
+        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &rlast);
         return;
     }
 
     gettimeofday(&temp, NULL);
     ctemp = clock();
-    getrusage(RUSAGE_SELF, &rtemp);
+    clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &rtemp);
 
     timediff = ((temp.tv_sec * 1000000.0 + temp.tv_usec) -
                 (last.tv_sec * 1000000.0 + last.tv_usec));
-    userdiff = ((rtemp.ru_utime.tv_sec * 1000000.0 + rtemp.ru_utime.tv_usec) -
-                (rlast.ru_utime.tv_sec * 1000000.0 + rlast.ru_utime.tv_usec));
-    systemdiff = ((rtemp.ru_stime.tv_sec * 1000000.0 + rtemp.ru_stime.tv_usec) -
-                  (rlast.ru_stime.tv_sec * 1000000.0 + rlast.ru_stime.tv_usec));
+    userdiff = ((rtemp.tv_sec * 1000000.0 + rtemp.tv_nsec/1000) -
+                (rlast.tv_sec * 1000000.0 + rlast.tv_nsec/1000));
+    systemdiff = ((rtemp.tv_sec * 1000000.0 + rtemp.tv_nsec/1000) -
+                  (rlast.tv_sec * 1000000.0 + rlast.tv_nsec/1000));
 
     pcpu[0] = (((ctemp - clast) * 1000000.0 / CLOCKS_PER_SEC) / timediff) * 100;
     pcpu[1] = (userdiff / timediff) * 100;
