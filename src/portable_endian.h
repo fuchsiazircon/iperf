@@ -18,6 +18,10 @@
 
 #	include <endian.h>
 
+#elif defined(__Fuchsia__)
+
+#	include <endian.h>
+
 #elif defined(__CYGWIN__)
 
 #	include <endian.h>

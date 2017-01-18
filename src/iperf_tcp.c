@@ -324,7 +324,9 @@ iperf_tcp_connect(struct iperf_test *test)
     struct addrinfo hints, *local_res, *server_res;
     char portstr[6];
     int s, opt;
+#if !defined(__Fuchsia__)
     socklen_t optlen;
+#endif
     int saved_errno;
 
     if (test->bind_address) {
@@ -414,7 +416,8 @@ iperf_tcp_connect(struct iperf_test *test)
             return -1;
         }
     }
-
+    // TODO(anmittal): Remove once this is supported
+#if !defined(__Fuchsia__)
     /* Read back and verify the sender socket buffer size */
     optlen = sizeof(opt);
     if (getsockopt(s, SOL_SOCKET, SO_SNDBUF, &opt, &optlen) < 0) {
@@ -450,6 +453,7 @@ iperf_tcp_connect(struct iperf_test *test)
 	i_errno = IESETBUF2;
 	return -1;
     }
+#endif
 
 #if defined(HAVE_FLOWLABEL)
     if (test->settings->flowlabel) {
