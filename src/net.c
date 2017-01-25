@@ -175,7 +175,8 @@ netannounce(int domain, int proto, char *local, int port)
      * OpenBSD explicitly omits support for IPv4-mapped addresses,
      * even though it implements IPV6_V6ONLY.
      */
-#if defined(IPV6_V6ONLY) && !defined(__OpenBSD__)
+// TODO(anmittal) : Remove funchsia check when we support IPV6_V6ONLY
+#if defined(IPV6_V6ONLY) && !defined(__OpenBSD__) && !defined(__Fuchsia__)
     if (res->ai_family == AF_INET6 && (domain == AF_UNSPEC || domain == AF_INET6)) {
 	if (domain == AF_UNSPEC)
 	    opt = 0;

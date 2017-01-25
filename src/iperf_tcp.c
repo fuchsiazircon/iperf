@@ -273,7 +273,8 @@ iperf_tcp_listen(struct iperf_test *test)
 	 * connections as well.  See documentation in netannounce() for
 	 * more details.
 	 */
-#if defined(IPV6_V6ONLY) && !defined(__OpenBSD__)
+// TODO(anmittal) : Remove funchsia check when we support IPV6_V6ONLY
+#if defined(IPV6_V6ONLY) && !defined(__OpenBSD__) && !defined(__Fuchsia__)
 	if (res->ai_family == AF_INET6 && (test->settings->domain == AF_UNSPEC || test->settings->domain == AF_INET)) {
 	    if (test->settings->domain == AF_UNSPEC)
 		opt = 0;
