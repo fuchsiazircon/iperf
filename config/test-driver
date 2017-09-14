@@ -91,7 +91,7 @@ if test $color_tests = yes; then
   grn='[0;32m' # Green.
   lgn='[1;32m' # Light green.
   blu='[1;34m' # Blue.
-  mgn='[0;35m' # Magenta.
+  mgn='[0;35m' # Zircon.
   std='[m'     # No color.
 else
   red= grn= lgn= blu= mgn= std=
