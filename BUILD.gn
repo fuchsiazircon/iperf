@@ -36,7 +36,6 @@ package("iperf") {
 
   binaries = [ {
         name = "iperf3"
-        dest = "benchmarks/iperf3"
       } ]
 }
 
