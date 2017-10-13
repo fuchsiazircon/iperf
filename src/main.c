@@ -137,7 +137,12 @@ run(struct iperf_test *test)
     switch (test->role) {
         case 's':
 	    if (test->daemon) {
-		int rc = daemon(0, 0);
+		// TODO(kulakowski) Change this to use a
+		// Fuchsia-idiomatic way to go to the
+		// background. Relying on something with fork()-style
+		// semantics (like the daemon(3) call that used to be
+		// here) won't work.
+		int rc = ENONSYS;
 		if (rc < 0) {
 		    i_errno = IEDAEMON;
 		    iperf_errexit(test, "error - %s", iperf_strerror(i_errno));
