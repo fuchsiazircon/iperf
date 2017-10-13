@@ -65,6 +65,7 @@ executable("iperf3") {
   defines = [
     "_POSIX_C_SOURCE=200809L",
     "_BSD_SOURCE",
+    "IPERF_NO_DAEMON",
   ]
   cflags_c = [
     "-Wno-sign-compare",

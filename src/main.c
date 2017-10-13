@@ -137,7 +137,11 @@ run(struct iperf_test *test)
     switch (test->role) {
         case 's':
 	    if (test->daemon) {
+#ifndef IPERF_NO_DAEMON
 		int rc = daemon(0, 0);
+#else
+                int rc = -1;
+#endif
 		if (rc < 0) {
 		    i_errno = IEDAEMON;
 		    iperf_errexit(test, "error - %s", iperf_strerror(i_errno));
