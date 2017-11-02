@@ -30,6 +30,8 @@
 import("//packages/package.gni")
 
 package("iperf") {
+  system_image = true
+
   deps = [
     ":iperf3",
   ]
