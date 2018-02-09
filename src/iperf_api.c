@@ -49,7 +49,9 @@
 #endif
 #include <netinet/tcp.h>
 #include <sys/time.h>
+#ifndef __Fuchsia__
 #include <sys/resource.h>
+#endif
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sched.h>

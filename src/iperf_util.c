@@ -39,7 +39,9 @@
 #include <sys/select.h>
 #include <sys/types.h>
 #include <sys/time.h>
+#ifndef __Fuchsia__
 #include <sys/resource.h>
+#endif
 #include <sys/utsname.h>
 #include <time.h>
 #include <errno.h>
