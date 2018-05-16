@@ -1,5 +1,7 @@
 Name: iperf
-Upstream git: https://github.com/esnet/iperf
+License: MIT
+License File: LICENSE
+Upstream Git: https://github.com/esnet/iperf
 Description:
 
 A TCP, UDP, and SCTP network bandwidth measurement tool.
