@@ -73,4 +73,7 @@ executable("iperf3") {
     "-Wno-int-conversion",
     "-Wno-pointer-sign",
   ]
+  libs = [
+    "zircon"
+  ]
 }
