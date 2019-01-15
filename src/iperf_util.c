@@ -62,7 +62,6 @@
 void
 make_cookie(char *cookie)
 {
-    static int randomized = 0;
     char hostname[500];
     struct timeval tv;
     char temp[1000];
