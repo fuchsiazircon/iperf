@@ -46,6 +46,8 @@
 #include <time.h>
 #include <errno.h>
 
+#include <zircon/syscalls.h>
+
 #include "cjson.h"
 
 /* make_cookie
@@ -65,13 +67,14 @@ make_cookie(char *cookie)
     struct timeval tv;
     char temp[1000];
 
-    if ( ! randomized )
-        srandom((int) time(0) ^ getpid());
+    unsigned long int rand1, rand2;
+    zx_cprng_draw(&rand1, sizeof(rand1));
+    zx_cprng_draw(&rand2, sizeof(rand2));
 
     /* Generate a string based on hostname, time, randomness, and filler. */
     (void) gethostname(hostname, sizeof(hostname));
     (void) gettimeofday(&tv, 0);
-    (void) snprintf(temp, sizeof(temp), "%s.%ld.%06ld.%08lx%08lx.%s", hostname, (unsigned long int) tv.tv_sec, (unsigned long int) tv.tv_usec, (unsigned long int) random(), (unsigned long int) random(), "1234567890123456789012345678901234567890");
+    (void) snprintf(temp, sizeof(temp), "%s.%ld.%06ld.%08lx%08lx.%s", hostname, (unsigned long int) tv.tv_sec, (unsigned long int) tv.tv_usec, rand1, rand2, "1234567890123456789012345678901234567890");
 
     /* Now truncate it to 36 bytes and terminate. */
     memcpy(cookie, temp, 36);

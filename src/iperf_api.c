@@ -63,6 +63,8 @@
 #include <sys/cpuset.h>
 #endif /* HAVE_CPUSET_SETAFFINITY */
 
+#include <zircon/syscalls.h>
+
 #include "net.h"
 #include "iperf.h"
 #include "iperf_api.h"
@@ -2798,9 +2800,7 @@ iperf_new_stream(struct iperf_test *test, int s)
         free(sp);
         return NULL;
     }
-    srandom(time(NULL));
-    for (i = 0; i < test->settings->blksize; ++i)
-        sp->buffer[i] = random();
+    zx_cprng_draw(sp->buffer, test->settings->blksize);
 
     /* Set socket */
     sp->socket = s;
