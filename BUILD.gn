@@ -30,14 +30,13 @@
 import("//build/package.gni")
 
 package("iperf") {
-  deprecated_system_image = true
-
   deps = [
     ":iperf3",
   ]
 
   binaries = [ {
         name = "iperf3"
+        shell = true
       } ]
 }
 
