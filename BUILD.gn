@@ -48,7 +48,9 @@ config("iperf_config") {
 executable("iperf3") {
   sources = [
     "src/cjson.c",
+    "src/dscp.c",
     "src/iperf_api.c",
+    "src/iperf_auth.c",
     "src/iperf_client_api.c",
     "src/iperf_error.c",
     "src/iperf_locale.c",
@@ -59,7 +61,6 @@ executable("iperf3") {
     "src/main.c",
     "src/net.c",
     "src/tcp_info.c",
-    "src/tcp_window_size.c",
     "src/timer.c",
     "src/units.c",
   ]
