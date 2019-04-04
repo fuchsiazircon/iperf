@@ -18,6 +18,9 @@
 /* Define to 1 if you have the <netinet/sctp.h> header file. */
 #define HAVE_NETINET_SCTP_H 1
 
+/* Define to 1 if you have the <poll.h> header file. */
+#define HAVE_POLL_H 1
+
 /* Define to 1 if you have the `sched_setaffinity' function. */
 #define HAVE_SCHED_SETAFFINITY 1
 
