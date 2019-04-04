@@ -1,5 +1,5 @@
 /*
- * iperf, Copyright (c) 2014, 2016, The Regents of the University of
+ * iperf, Copyright (c) 2014, 2016, 2017, The Regents of the University of
  * California, through Lawrence Berkeley National Laboratory (subject
  * to receipt of any required approvals from the U.S. Dept. of
  * Energy).  All rights reserved.
@@ -49,6 +49,39 @@
 #include <zircon/syscalls.h>
 
 #include "cjson.h"
+#include "iperf.h"
+#include "iperf_api.h"
+
+/*
+ * Originally read entropy from /dev/urandom, currently a wrapper around zx_cprng_draw
+ */
+int readentropy(void *out, size_t outsize)
+{
+    zx_cprng_draw(out, outsize);
+    return 0;
+}
+
+
+/*
+ * Fills buffer with repeating pattern (similar to pattern that used in iperf2)
+ */
+void fill_with_repeating_pattern(void *out, size_t outsize)
+{
+    size_t i;
+    int counter = 0;
+    char *buf = (char *)out;
+
+    if (!outsize) return;
+
+    for (i = 0; i < outsize; i++) {
+        buf[i] = (char)('0' + counter);
+        if (counter >= 9)
+            counter = 0;
+        else
+            counter++;
+    }
+}
+
 
 /* make_cookie
  *
@@ -57,27 +90,21 @@
  * Iperf uses this function to create test "cookies" which
  * server as unique test identifiers. These cookies are also
  * used for the authentication of stream connections.
+ * Assumes cookie has size (COOKIE_SIZE + 1) char's.
  */
 
 void
 make_cookie(char *cookie)
 {
-    char hostname[500];
-    struct timeval tv;
-    char temp[1000];
+    unsigned char *out = (unsigned char*)cookie;
+    size_t pos;
+    static const unsigned char rndchars[] = "abcdefghijklmnopqrstuvwxyz234567";
 
-    unsigned long int rand1, rand2;
-    zx_cprng_draw(&rand1, sizeof(rand1));
-    zx_cprng_draw(&rand2, sizeof(rand2));
-
-    /* Generate a string based on hostname, time, randomness, and filler. */
-    (void) gethostname(hostname, sizeof(hostname));
-    (void) gettimeofday(&tv, 0);
-    (void) snprintf(temp, sizeof(temp), "%s.%ld.%06ld.%08lx%08lx.%s", hostname, (unsigned long int) tv.tv_sec, (unsigned long int) tv.tv_usec, rand1, rand2, "1234567890123456789012345678901234567890");
-
-    /* Now truncate it to 36 bytes and terminate. */
-    memcpy(cookie, temp, 36);
-    cookie[36] = '\0';
+    readentropy(out, COOKIE_SIZE);
+    for (pos = 0; pos < (COOKIE_SIZE - 1); pos++) {
+        out[pos] = rndchars[out[pos] % (sizeof(rndchars) - 1)];
+    }
+    out[pos] = '\0';
 }
 
 
@@ -142,44 +169,6 @@ timeval_diff(struct timeval * tv0, struct timeval * tv1)
     return time1;
 }
 
-
-int
-delay(int64_t ns)
-{
-    struct timespec req, rem;
-
-    req.tv_sec = 0;
-
-    while (ns >= 1000000000L) {
-        ns -= 1000000000L;
-        req.tv_sec += 1;
-    }
-
-    req.tv_nsec = ns;
-
-    while (nanosleep(&req, &rem) == -1)
-        if (EINTR == errno)
-            memcpy(&req, &rem, sizeof(rem));
-        else
-            return -1;
-    return 0;
-}
-
-# ifdef DELAY_SELECT_METHOD
-int
-delay(int us)
-{
-    struct timeval tv;
-
-    tv.tv_sec = 0;
-    tv.tv_usec = us;
-    (void) select(1, (fd_set *) 0, (fd_set *) 0, (fd_set *) 0, &tv);
-    return 1;
-}
-#endif
-
-// TODO(anmittal): change code back to c5147b68e305b8cdcb59eac6c538a56fe460455c
-// once getrusage is supported
 void
 cpu_util(double pcpu[3])
 {
@@ -299,6 +288,16 @@ get_optional_features(void)
 	sizeof(features) - strlen(features) - 1);
     numfeatures++;
 #endif /* HAVE_SO_MAX_PACING_RATE */
+
+#if defined(HAVE_SSL)
+    if (numfeatures > 0) {
+	strncat(features, ", ",
+		sizeof(features) - strlen(features) - 1);
+    }
+    strncat(features, "authentication",
+	sizeof(features) - strlen(features) - 1);
+    numfeatures++;
+#endif /* HAVE_SSL */
 
     if (numfeatures == 0) {
 	strncat(features, "None", 
