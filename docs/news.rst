@@ -1,6 +1,71 @@
 iperf3 Project News
 ===================
 
+2018-03-02:  iperf-3.5 released
+-------------------------------
+
+| URL:  http://downloads.es.net/pub/iperf/iperf-3.5.tar.gz
+| SHA256:  ``539bd9ecdca1b8c1157ff85b70ed09b3c75242e69886fc16b54883b399f72cd5  iperf-3.5.tar.gz``
+
+iperf 3.5 fixes a bug that could over-count data transfers (and hence
+measured bitrate).
+
+2018-02-14:  iperf-3.4 released
+-------------------------------
+
+| URL:  http://downloads.es.net/pub/iperf/iperf-3.4.tar.gz
+| SHA256:  ``71528332d751df85e046d1944d9a0269773cadd6e51840aecdeed30925f79111  iperf-3.4.tar.gz``
+
+iperf 3.4 fixes a number of minor bugs and adds a few enhancements.
+
+2017-10-31:  iperf-3.3 released
+-------------------------------
+
+| URL:  http://downloads.es.net/pub/iperf/iperf-3.3.tar.gz
+| SHA256:  ``6f596271251056bffc11bbb8f17d4244ad9a7d4a317c2459fdbb853ae51284d8  iperf-3.3.tar.gz``
+
+New minor release of iperf 3.3, fixing a number of minor bugs.
+
+2017-06-26:  iperf-3.2 released
+-------------------------------
+
+| URL:  http://downloads.es.net/pub/iperf/iperf-3.2.tar.gz
+| SHA256:  ``f207b36f861485845dbdf09f909c62f3d2222a3cf3d2682095aede8213cd9c1d  iperf-3.2.tar.gz``
+
+New minor release of iperf 3.2, with new features, bugfixes, and enhancements.
+
+2017-06-06:  iperf3 update, June 2017
+--------------------------------------
+
+https://raw.githubusercontent.com/esnet/iperf/master/docs/2017-06-06.txt
+
+
+2017-04-27:  iperf3 update, April 2017
+--------------------------------------
+
+https://raw.githubusercontent.com/esnet/iperf/master/docs/2017-04-27.txt
+
+
+2017-03-06:  iperf-3.1.7 released
+---------------------------------
+
+| URL:  http://downloads.es.net/pub/iperf/iperf-3.1.7.tar.gz
+| SHA256:  ``a4ef73406fe92250602b8da2ae89ec53211f805df97a1d1d629db5a14043734f  iperf-3.1.7.tar.gz``
+
+This version of iperf3 contains two documentation fixes, but is
+otherwise identical to the prior release.
+
+
+2017-02-02:  iperf-3.1.6 released
+---------------------------------
+
+| URL:  http://downloads.es.net/pub/iperf/iperf-3.1.6.tar.gz
+| SHA256:  ``70f0c72d9e60c6ecb2c478ed17e4fd81d3b827d57896fee43bcd0c53abccb29d  iperf-3.1.6.tar.gz``
+
+This version of iperf3 contains two minor fixes.  Notably, one of them
+unbreaks JSON output with UDP tests.
+
+
 2017-01-12:  iperf-3.1.5 released
 ---------------------------------
 
