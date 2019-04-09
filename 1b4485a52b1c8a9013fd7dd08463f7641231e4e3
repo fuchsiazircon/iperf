@@ -16,6 +16,24 @@
       "revId": "1b4485a52b1c8a9013fd7dd08463f7641231e4e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa176c4c_2276ffad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5231
+      },
+      "writtenOn": "2019-04-09T22:11:04Z",
+      "side": 1,
+      "message": "Looks like you beat me to it. Thanks!",
+      "parentUuid": "c41317d9_085dec6b",
+      "revId": "1b4485a52b1c8a9013fd7dd08463f7641231e4e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
