@@ -16,6 +16,24 @@
       "revId": "e1f95e3a587c61d76b6a7d7b61b0b1f5e5fcdecc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b53670c_22706c57",
+        "filename": "README.fuchsia",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 36281
+      },
+      "writtenOn": "2019-04-10T18:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44391fb0_e0e5e4f6",
+      "revId": "e1f95e3a587c61d76b6a7d7b61b0b1f5e5fcdecc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
