@@ -1,0 +1,13 @@
+{
+    "program": {
+        "binary": "bin/iperf3"
+    },
+    "sandbox": {
+        "features": [
+            "shell"
+        ],
+        "services": [
+            "fuchsia.net.SocketProvider"
+        ]
+    }
+}
