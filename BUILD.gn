@@ -30,6 +30,13 @@
 import("//build/package.gni")
 
 package("iperf") {
+  meta = [
+    {
+      path = "meta/iperf3.cmx"
+      dest = "iperf3.cmx"
+    },
+  ]
+
   deps = [
     ":iperf3",
   ]
