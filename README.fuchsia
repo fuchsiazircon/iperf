@@ -15,6 +15,7 @@ Modifications from upstream for Fuchsia compatibility
 * Removed daemon use in main.c
 * Skip IPV6 only setting in iperf_tcp.c
 * Skip IPV6 only setting in net.c
+* Skip IPV6 socket forcing in net.c
 * Change listen timeout from INT_MAX to old value of 5 in net.c
 * Removed mmap with file in iperf_api.c
 * Added fuchsia endian.h to portable_endian.h
@@ -28,6 +29,7 @@ Common commands to ensure that things are working correctly
 
 ### Server side: ###
 iperf3 -s -4 #Starts a server with IPV4 only
+iperf3 -s #Starts a server
 
 ### Client side: ###
 iperf3 -c <host ip> #Short 10-second max-rate TCP test

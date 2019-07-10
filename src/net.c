@@ -236,6 +236,13 @@ netannounce(int domain, int proto, char *local, int port)
     else {
 	hints.ai_family = domain;
     }
+
+// TODO(rheacock) : Remove fuchsia check when AF_INET6 returns non null
+// res from getaddrinfo
+#if defined(__Fuchsia__)
+    hints.ai_family = domain;
+#endif
+
     hints.ai_socktype = proto;
     hints.ai_flags = AI_PASSIVE;
     if (getaddrinfo(local, portstr, &hints, &res) != 0)
