@@ -22,6 +22,30 @@
       "revId": "15d2ff0e9434f12171987f8d25884913a12f0e61",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ae314f_0e3abcc3",
+        "filename": "src/net.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 36281
+      },
+      "writtenOn": "2019-07-12T17:02:20Z",
+      "side": 1,
+      "message": "So this basically changes the default server behavior from setting up an IPV6 socket (to support both IPV6 and IPV4 [this is required for CentOS and MacOS according to the comment in this function]) to setting up an IPV4 socket I think. iperf3 does not seem to support IPV6 link local addresses so I wasn\u0027t sure if we had a way to test that our socket could accept IPV6 (my info may be out of date on this one.)\n\nIt may be worthwhile for me to also add some kind of warning to the CLI if the user tries to force IPV6 only.",
+      "parentUuid": "970a50b4_502155ca",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 28
+      },
+      "revId": "15d2ff0e9434f12171987f8d25884913a12f0e61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
