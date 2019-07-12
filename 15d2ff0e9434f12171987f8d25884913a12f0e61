@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "970a50b4_502155ca",
+        "filename": "src/net.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2019-07-12T13:29:30Z",
+      "side": 1,
+      "message": "Does this fix ipv6 for iperf3 or does it just disable ipv6 for iperf3?\n\nIn your testing, did you also use wireshark or somehow else confirm that it\u0027s actually doing ipv6 and not ipv4?",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 28
+      },
+      "revId": "15d2ff0e9434f12171987f8d25884913a12f0e61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
