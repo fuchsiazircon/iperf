@@ -46,6 +46,30 @@
       "revId": "15d2ff0e9434f12171987f8d25884913a12f0e61",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5b623c_cf54e432",
+        "filename": "src/net.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2019-07-22T17:54:20Z",
+      "side": 1,
+      "message": "Maybe.  Otherwise the behavior isn\u0027t obvious.\n\nSo that I understand, this isn\u0027t fixing IPv6, it\u0027s just turning it off so that the default start of an iperf3 server will succeed?",
+      "parentUuid": "45ae314f_0e3abcc3",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 28
+      },
+      "revId": "15d2ff0e9434f12171987f8d25884913a12f0e61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
