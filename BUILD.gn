@@ -52,6 +52,28 @@ config("iperf_config") {
   include_dirs = [ "src" ]
 }
 
+config("fuchsia") {
+  include_dirs = [
+    ".",
+    "fuchsia",
+  ]
+  cflags = [
+    "-Wno-newline-eof",
+    "-Wno-pointer-sign",
+  ]
+}
+
+source_set("fuchsia-compat") {
+  sources = [
+    "fuchsia/fuchsia-compat.c",
+  ]
+  public_deps = [
+    "//zircon/public/lib/fdio",
+  ]
+  configs += [ ":fuchsia" ]
+}
+
+
 executable("iperf3") {
   sources = [
     "src/cjson.c",
@@ -83,4 +105,6 @@ executable("iperf3") {
   libs = [
     "zircon"
   ]
+  deps = [ ":fuchsia-compat" ]
+  configs += [ ":fuchsia" ]
 }

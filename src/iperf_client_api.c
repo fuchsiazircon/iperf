@@ -43,6 +43,9 @@
 #include "iperf_locale.h"
 #include "net.h"
 #include "timer.h"
+#ifdef __Fuchsia__
+#include "fuchsia/fuchsia-compat.h"
+#endif
 
 #if defined(HAVE_TCP_CONGESTION)
 #if !defined(TCP_CA_NAME_MAX)
@@ -477,7 +480,11 @@ iperf_run_client(struct iperf_test * test)
 	memcpy(&write_set, &test->write_set, sizeof(fd_set));
 	(void) gettimeofday(&now, NULL);
 	timeout = tmr_timeout(&now);
+	#ifdef __Fuchsia__
+	result = fuchsia_select(test->max_fd + 1, &read_set, &write_set, timeout);
+	#else
 	result = select(test->max_fd + 1, &read_set, &write_set, NULL, timeout);
+	#endif
 	if (result < 0 && errno != EINTR) {
   	    i_errno = IESELECT;
 	    return -1;
