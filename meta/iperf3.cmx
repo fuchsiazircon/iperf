@@ -4,10 +4,11 @@
     },
     "sandbox": {
         "features": [
-            "shell"
+            "isolated-temp"
         ],
         "services": [
-            "fuchsia.net.SocketProvider"
+            "fuchsia.net.SocketProvider",
+            "fuchsia.posix.socket.Provider"
         ]
     }
 }
