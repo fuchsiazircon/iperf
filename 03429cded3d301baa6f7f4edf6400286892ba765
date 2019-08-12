@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6fc3e9c_336bfab1",
+        "filename": "meta/iperf3.cmx",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-12T19:31:59Z",
+      "side": 1,
+      "message": "this will soon be gone, at which time iperf will again not build :(\n\nit can be removed now, though",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "03429cded3d301baa6f7f4edf6400286892ba765",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c864618_9057bfe5",
+        "filename": "meta/iperf3.cmx",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-12T19:31:59Z",
+      "side": 1,
+      "message": "this will soon be gone, at which time iperf will again not build :(\n\nit can be removed now, though",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "03429cded3d301baa6f7f4edf6400286892ba765",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
