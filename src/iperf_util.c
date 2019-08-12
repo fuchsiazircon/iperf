@@ -101,7 +101,7 @@ is_closed(int fd)
     tv.tv_sec = 0;
     tv.tv_usec = 0;
 
-    if (select(fd+1, &readset, NULL, NULL, &tv) < 0) {
+    if (fuchsia_select(fd+1, &readset, NULL, &tv) < 0) {
         if (errno == EBADF)
             return 1;
     }
@@ -173,7 +173,7 @@ delay(int us)
 
     tv.tv_sec = 0;
     tv.tv_usec = us;
-    (void) select(1, (fd_set *) 0, (fd_set *) 0, (fd_set *) 0, &tv);
+    (void) fuchsia_select(1, (fd_set *) 0, (fd_set *) 0, &tv);
     return 1;
 }
 #endif
