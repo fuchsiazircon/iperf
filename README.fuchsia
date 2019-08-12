@@ -32,6 +32,6 @@ iperf3 -s -4 #Starts a server with IPV4 only
 ### Client side: ###
 iperf3 -c <host ip> #Short 10-second max-rate TCP test
 iperf3 -c <host ip> -b 20M #20Mbps 'good-put'
-iperf3 -c <host ip> -P 4 #4 streams in parallel, max rate TCP
+iperf3 -c <host ip> -P 40 #40 streams in parallel, max rate TCP
 
 Also try using the -R option to reverse the data flow
