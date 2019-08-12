@@ -51,6 +51,9 @@
 #include "cjson.h"
 #include "iperf.h"
 #include "iperf_api.h"
+#ifdef __Fuchsia__
+#include "fuchsia/fuchsia-compat.h"
+#endif
 
 /*
  * Originally read entropy from /dev/urandom, currently a wrapper around zx_cprng_draw
@@ -128,7 +131,11 @@ is_closed(int fd)
     tv.tv_sec = 0;
     tv.tv_usec = 0;
 
+    #ifdef __Fuchsia__
+    if (fuchsia_select(fd+1, &readset, NULL, &tv) < 0) {
+    #else
     if (select(fd+1, &readset, NULL, NULL, &tv) < 0) {
+    #endif
         if (errno == EBADF)
             return 1;
     }
