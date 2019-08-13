@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9aa54f2_52dd7fe5",
+        "filename": "src/fuchsia/fuchsia-compat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2019-08-13T01:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a16f693_fd4181ee",
+      "revId": "5bc2968376e208162b00b7f0bbc1e55e34892e28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7588a131_b59ad22b",
         "filename": "src/fuchsia/fuchsia-compat.h",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "5bc2968376e208162b00b7f0bbc1e55e34892e28",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a84b6c7_d14339ef",
+        "filename": "src/fuchsia/fuchsia-compat.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2019-08-13T01:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7588a131_b59ad22b",
+      "revId": "5bc2968376e208162b00b7f0bbc1e55e34892e28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
