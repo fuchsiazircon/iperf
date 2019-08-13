@@ -208,7 +208,12 @@ iperf_sctp_listen(struct iperf_test *test)
 #endif /* IPV6_V6ONLY */
 
     opt = 1;
+    // TODO(eyalsoha): Remove this when SO_REUSEADDR is supported.
+#if defined(__Fuchsia__)
+    if (setsockopt(s, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt)) < 0) {
+#else
     if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+#endif
         saved_errno = errno;
         close(s);
         freeaddrinfo(res);
