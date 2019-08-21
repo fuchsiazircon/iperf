@@ -7,7 +7,6 @@
             "isolated-temp"
         ],
         "services": [
-            "fuchsia.net.SocketProvider",
             "fuchsia.posix.socket.Provider"
         ]
     }
