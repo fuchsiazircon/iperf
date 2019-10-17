@@ -58,6 +58,7 @@ config("fuchsia") {
     "fuchsia",
   ]
   cflags = [
+    "-Wno-implicit-int-float-conversion",
     "-Wno-newline-eof",
     "-Wno-pointer-sign",
   ]
