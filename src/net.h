@@ -41,4 +41,19 @@ int parse_qos(const char *tos);
 #define NET_SOFTERROR -1
 #define NET_HARDERROR -2
 
+#if 1
+// TODO for netstack3
+typedef struct {
+    int enabled;
+    int init;
+    struct sockaddr_storage v;
+    socklen_t len;
+} saved_addr_t;
+
+extern saved_addr_t saved_addr[];
+extern int iperf_udp_listen_count;
+
+#define MAX_SAVED_ADDR 13
+#endif
+
 #endif /* __NET_H */

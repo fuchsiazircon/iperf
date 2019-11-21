@@ -71,11 +71,18 @@
 #endif /* TCP_CA_NAME_MAX */
 #endif /* HAVE_TCP_CONGESTION */
 
+#if 1
+// TODO for netstack3
+// test->listner and test->ctrl_sck is the same fd so we use this flag.
+int listener_accepted = 0;
+#endif
+
 int
 iperf_server_listen(struct iperf_test *test)
 {
     retry:
-    if((test->listener = netannounce(test->settings->domain, Ptcp, test->bind_address, test->server_port)) < 0) {
+    // TODO for netstack3: use Pudp instead of Ptcp
+    if((test->listener = netannounce(test->settings->domain, Pudp /* Ptcp */, test->bind_address, test->server_port)) < 0) {
 	if (errno == EAFNOSUPPORT && (test->settings->domain == AF_INET6 || test->settings->domain == AF_UNSPEC)) {
 	    /* If we get "Address family not supported by protocol", that
 	    ** probably means we were compiled with IPv6 but the running
@@ -90,6 +97,12 @@ iperf_server_listen(struct iperf_test *test)
 	    return -1;
 	}
     }
+
+#if 1
+    // TODO for netstack3
+    printf("iperf_server_listen: listener is fd %d, server_port=%d\n", test->listener, test->server_port);
+    saved_addr[test->listener].enabled = 1;
+#endif
 
     if (!test->json_output) {
 	iperf_printf(test, "-----------------------------------------------------------\n");
@@ -112,6 +125,8 @@ iperf_accept(struct iperf_test *test)
 {
     int s;
     signed char rbuf = ACCESS_DENIED;
+#if 0
+    // TODO for netstack3: do not call accept
     socklen_t len;
     struct sockaddr_storage addr;
 
@@ -120,10 +135,17 @@ iperf_accept(struct iperf_test *test)
         i_errno = IEACCEPT;
         return -1;
     }
+#else
+    s = test->listener;
+#endif
 
     if (test->ctrl_sck == -1) {
         /* Server free, accept new client */
         test->ctrl_sck = s;
+#if 1
+        // TODO for netstack3
+        printf("iperf_accept: set test->ctrl_sck to fd %d\n", s);
+#endif
         if (Nread(test->ctrl_sck, test->cookie, COOKIE_SIZE, Ptcp) < 0) {
             i_errno = IERECVCOOKIE;
             return -1;
@@ -138,9 +160,16 @@ iperf_accept(struct iperf_test *test)
 	if (test->server_affinity != -1) 
 	    if (iperf_setaffinity(test, test->server_affinity) != 0)
 		return -1;
+#if 0
+        // TODO for netstack3: do not call on_connect
         if (test->on_connect)
             test->on_connect(test);
+#endif
     } else {
+#if 1
+        // TODO for netstack3
+        printf("iperf_accept: send ACCESS_DENIED to fd %d\n", s);
+#endif
 	/*
 	 * Don't try to read from the socket.  It could block an ongoing test. 
 	 * Just send ACCESS_DENIED.
@@ -149,7 +178,10 @@ iperf_accept(struct iperf_test *test)
             i_errno = IESENDMESSAGE;
             return -1;
         }
+#if 0
+        // TODO for netstack3: do not call close
         close(s);
+#endif
     }
 
     return 0;
@@ -356,14 +388,35 @@ create_server_omit_timer(struct iperf_test * test)
 static void
 cleanup_server(struct iperf_test *test)
 {
+#if 1
+    // TODO for netstack3
+    printf("!!cleanup_server\n");
+#endif
     /* Close open test sockets */
     if (test->ctrl_sck) {
 	close(test->ctrl_sck);
     }
+#if 0
+    // TODO for netstack3
     if (test->listener) {
 	close(test->listener);
     }
+#else
+    listener_accepted = 0;
+    iperf_udp_listen_count = 0;
+    if (test->listener) {
+        saved_addr[test->listener].enabled = 0;
+        saved_addr[test->listener].init = 0;
 
+        for (int i = test->listener + 1; i < MAX_SAVED_ADDR; i++) {
+            if (saved_addr[i].init) {
+                close(i);
+                saved_addr[test->listener].enabled = 0;
+                saved_addr[test->listener].init = 0;
+            }
+        }
+    }
+#endif
     /* Cancel any remaining timers. */
     if (test->stats_timer != NULL) {
 	tmr_cancel(test->stats_timer);
@@ -447,16 +500,30 @@ iperf_run_server(struct iperf_test *test)
             return -1;
         }
 	if (result > 0) {
+#if 0
+            // TODO for netstack3
             if (FD_ISSET(test->listener, &read_set)) {
+#else
+            if (listener_accepted == 0 && FD_ISSET(test->listener, &read_set)) {
+#endif
                 if (test->state != CREATE_STREAMS) {
                     if (iperf_accept(test) < 0) {
 			cleanup_server(test);
                         return -1;
                     }
                     FD_CLR(test->listener, &read_set);
+#if 1
+                    // TODO for netstsack3
+                    listener_accepted = 1;
+#endif
                 }
             }
+#if 0
+            // TODO for netstack3
             if (FD_ISSET(test->ctrl_sck, &read_set)) {
+#else
+            if (listener_accepted == 1 && FD_ISSET(test->ctrl_sck, &read_set)) {
+#endif
                 if (iperf_handle_message_server(test) < 0) {
 		    cleanup_server(test);
                     return -1;
@@ -473,6 +540,10 @@ iperf_run_server(struct iperf_test *test)
 		    }
 
 #if defined(HAVE_TCP_CONGESTION)
+#if 1
+                    // TODO for netstack3
+                    printf("!!HAVE_TCP_CONGENSTION\n");
+#endif
 		    if (test->protocol->id == Ptcp) {
 			if (test->congestion) {
 			    if (setsockopt(s, IPPROTO_TCP, TCP_CONGESTION, test->congestion, strlen(test->congestion)) < 0) {
@@ -542,12 +613,19 @@ iperf_run_server(struct iperf_test *test)
 			}
 
                         streams_accepted++;
+#if 0
+                        // TODO for netstack3
                         if (test->on_new_stream)
                             test->on_new_stream(sp);
+#endif
                     }
                     FD_CLR(test->prot_listener, &read_set);
                 }
 
+#if 1
+                // TODO for netstack3
+                printf("streams_accepted=%d\n", streams_accepted);
+#endif
                 if (streams_accepted == test->num_streams) {
                     if (test->protocol->id != Ptcp) {
                         FD_CLR(test->prot_listener, &test->read_set);
@@ -557,7 +635,8 @@ iperf_run_server(struct iperf_test *test)
                             FD_CLR(test->listener, &test->read_set);
                             close(test->listener);
 			    test->listener = 0;
-                            if ((s = netannounce(test->settings->domain, Ptcp, test->bind_address, test->server_port)) < 0) {
+                            // TODO for netstack3: use Pudp instead of Ptcp
+                            if ((s = netannounce(test->settings->domain, Pudp /* PTcp */, test->bind_address, test->server_port)) < 0) {
 				cleanup_server(test);
                                 i_errno = IELISTEN;
                                 return -1;
