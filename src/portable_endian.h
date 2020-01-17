@@ -20,10 +20,6 @@
 #elif defined(HAVE_SYS_ENDIAN_H)
 #	include <sys/endian.h>
 
-#elif defined(__Fuchsia__)
-
-#	include <endian.h>
-
 #	if defined(__OpenBSD__)
 
 #		define be16toh(x) betoh16(x)
