@@ -32,6 +32,7 @@
 #include "iperf_config.h"
 
 #include <stdio.h>
+#include <signal.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
@@ -41,28 +42,71 @@
 #include <sys/time.h>
 #ifndef __Fuchsia__
 #include <sys/resource.h>
+#else
+#include <zircon/syscalls.h>
+#include <time.h>
+// NB. rusage was removed from Fuchsia in
+// https://fuchsia.googlesource.com/fuchsia/+/67fec6d without replacement.
+#define RUSAGE_SELF CLOCK_PROCESS_CPUTIME_ID
+struct rusage {
+  struct timeval ru_utime;
+};
+static inline int getrusage(int who, struct rusage* ru) {
+  struct timespec ts;
+  int r = clock_gettime(who, &ts);
+  if (r) {
+    return r;
+  }
+  ru->ru_utime.tv_sec = ts.tv_sec;
+  ru->ru_utime.tv_usec = ts.tv_nsec/1000;
+  return 0;
+}
+#define ru_stime ru_utime
 #endif
 #include <sys/utsname.h>
 #include <time.h>
 #include <errno.h>
-
-#include <zircon/syscalls.h>
+#include <fcntl.h>
 
 #include "cjson.h"
 #include "iperf.h"
 #include "iperf_api.h"
-#ifdef __Fuchsia__
-#include "fuchsia/fuchsia-compat.h"
-#endif
 
+#ifndef __Fuchsia__
 /*
- * Originally read entropy from /dev/urandom, currently a wrapper around zx_cprng_draw
+ * Read entropy from /dev/urandom
+ * Errors are fatal.
+ * Returns 0 on success.
  */
 int readentropy(void *out, size_t outsize)
 {
-    zx_cprng_draw(out, outsize);
+    static FILE *frandom;
+    static const char rndfile[] = "/dev/urandom";
+
+    if (!outsize) return 0;
+
+    if (frandom == NULL) {
+        frandom = fopen(rndfile, "rb");
+        if (frandom == NULL) {
+            iperf_errexit(NULL, "error - failed to open %s: %s\n",
+                          rndfile, strerror(errno));
+        }
+        setbuf(frandom, NULL);
+    }
+    if (fread(out, 1, outsize, frandom) != outsize) {
+        iperf_errexit(NULL, "error - failed to read %s: %s\n",
+                      rndfile,
+                      feof(frandom) ? "EOF" : strerror(errno));
+    }
     return 0;
 }
+#else
+int readentropy(void *out, size_t outsize)
+{
+  zx_cprng_draw(out, outsize);
+  return 0;
+}
+#endif
 
 
 /*
@@ -131,11 +175,7 @@ is_closed(int fd)
     tv.tv_sec = 0;
     tv.tv_usec = 0;
 
-    #ifdef __Fuchsia__
-    if (fuchsia_select(fd+1, &readset, NULL, &tv) < 0) {
-    #else
     if (select(fd+1, &readset, NULL, NULL, &tv) < 0) {
-    #endif
         if (errno == EBADF)
             return 1;
     }
@@ -179,33 +219,34 @@ timeval_diff(struct timeval * tv0, struct timeval * tv1)
 void
 cpu_util(double pcpu[3])
 {
-    static struct timeval last;
+    static struct iperf_time last;
     static clock_t clast;
-    static struct timespec rlast;
-    struct timeval temp;
+    static struct rusage rlast;
+    struct iperf_time now, temp_time;
     clock_t ctemp;
-    struct timespec rtemp;
+    struct rusage rtemp;
     double timediff;
     double userdiff;
     double systemdiff;
 
     if (pcpu == NULL) {
-        gettimeofday(&last, NULL);
+        iperf_time_now(&last);
         clast = clock();
-        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &rlast);
+	getrusage(RUSAGE_SELF, &rlast);
         return;
     }
 
-    gettimeofday(&temp, NULL);
+    iperf_time_now(&now);
     ctemp = clock();
-    clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &rtemp);
+    getrusage(RUSAGE_SELF, &rtemp);
 
-    timediff = ((temp.tv_sec * 1000000.0 + temp.tv_usec) -
-                (last.tv_sec * 1000000.0 + last.tv_usec));
-    userdiff = ((rtemp.tv_sec * 1000000.0 + rtemp.tv_nsec/1000) -
-                (rlast.tv_sec * 1000000.0 + rlast.tv_nsec/1000));
-    systemdiff = ((rtemp.tv_sec * 1000000.0 + rtemp.tv_nsec/1000) -
-                  (rlast.tv_sec * 1000000.0 + rlast.tv_nsec/1000));
+    iperf_time_diff(&now, &last, &temp_time);
+    timediff = iperf_time_in_usecs(&temp_time);
+
+    userdiff = ((rtemp.ru_utime.tv_sec * 1000000.0 + rtemp.ru_utime.tv_usec) -
+                (rlast.ru_utime.tv_sec * 1000000.0 + rlast.ru_utime.tv_usec));
+    systemdiff = ((rtemp.ru_stime.tv_sec * 1000000.0 + rtemp.ru_stime.tv_usec) -
+                  (rlast.ru_stime.tv_sec * 1000000.0 + rlast.ru_stime.tv_usec));
 
     pcpu[0] = (((ctemp - clast) * 1000000.0 / CLOCKS_PER_SEC) / timediff) * 100;
     pcpu[1] = (userdiff / timediff) * 100;
@@ -408,3 +449,149 @@ iperf_dump_fdset(FILE *fp, char *str, int nfds, fd_set *fds)
     }
     fprintf(fp, "]\n");
 }
+
+/*
+ * daemon(3) implementation for systems lacking one.
+ * Cobbled together from various daemon(3) implementations,
+ * not intended to be general-purpose. */
+#ifndef HAVE_DAEMON
+int daemon(int nochdir, int noclose)
+{
+    pid_t pid = 0;
+    pid_t sid = 0;
+    int fd;
+
+    /*
+     * Ignore any possible SIGHUP when the parent process exits.
+     * Note that the iperf3 server process will eventually install
+     * its own signal handler for SIGHUP, so we can be a little
+     * sloppy about not restoring the prior value.  This does not
+     * generalize.
+     */
+    signal(SIGHUP, SIG_IGN);
+
+    pid = fork();
+    if (pid < 0) {
+	    return -1;
+    }
+    if (pid > 0) {
+	/* Use _exit() to avoid doing atexit() stuff. */
+	_exit(0);
+    }
+
+    sid = setsid();
+    if (sid < 0) {
+	return -1;
+    }
+
+    /*
+     * Fork again to avoid becoming a session leader.
+     * This might only matter on old SVr4-derived OSs. 
+     * Note in particular that glibc and FreeBSD libc 
+     * only fork once.
+     */
+    pid = fork();
+    if (pid == -1) {
+	return -1;
+    } else if (pid != 0) {
+	_exit(0);
+    }
+
+    if (!nochdir) {
+	chdir("/");
+    }
+
+    if (!noclose && (fd = open("/dev/null", O_RDWR, 0)) != -1) {
+	dup2(fd, STDIN_FILENO);
+	dup2(fd, STDOUT_FILENO);
+	dup2(fd, STDERR_FILENO);
+	if (fd > 2) {
+	    close(fd);
+	}
+    }
+    return (0);
+}
+#endif /* HAVE_DAEMON */
+
+/* Compatibility version of getline(3) for systems that don't have it.. */
+#ifndef HAVE_GETLINE
+/* The following code adopted from NetBSD's getline.c, which is: */
+
+/*-
+ * Copyright (c) 2011 The NetBSD Foundation, Inc.
+ * All rights reserved.
+ *
+ * This code is derived from software contributed to The NetBSD Foundation
+ * by Christos Zoulas.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
+ * ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ * TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION OR CONTRIBUTORS
+ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ */
+ssize_t
+getdelim(char **buf, size_t *bufsiz, int delimiter, FILE *fp)
+{
+	char *ptr, *eptr;
+
+
+	if (*buf == NULL || *bufsiz == 0) {
+		*bufsiz = BUFSIZ;
+		if ((*buf = malloc(*bufsiz)) == NULL)
+			return -1;
+	}
+
+	for (ptr = *buf, eptr = *buf + *bufsiz;;) {
+		int c = fgetc(fp);
+		if (c == -1) {
+			if (feof(fp)) {
+				ssize_t diff = (ssize_t)(ptr - *buf);
+				if (diff != 0) {
+					*ptr = '\0';
+					return diff;
+				}
+			}
+			return -1;
+		}
+		*ptr++ = c;
+		if (c == delimiter) {
+			*ptr = '\0';
+			return ptr - *buf;
+		}
+		if (ptr + 2 >= eptr) {
+			char *nbuf;
+			size_t nbufsiz = *bufsiz * 2;
+			ssize_t d = ptr - *buf;
+			if ((nbuf = realloc(*buf, nbufsiz)) == NULL)
+				return -1;
+			*buf = nbuf;
+			*bufsiz = nbufsiz;
+			eptr = nbuf + nbufsiz;
+			ptr = nbuf + d;
+		}
+	}
+}
+
+ssize_t
+getline(char **buf, size_t *bufsiz, FILE *fp)
+{
+	return getdelim(buf, bufsiz, '\n', fp);
+}
+
+#endif

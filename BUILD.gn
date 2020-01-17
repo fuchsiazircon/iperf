@@ -37,14 +37,14 @@ package("iperf") {
     },
   ]
 
-  deps = [
-    ":iperf3",
-  ]
+  deps = [ ":iperf3" ]
 
-  binaries = [ {
-        name = "iperf3"
-        shell = true
-      } ]
+  binaries = [
+    {
+      name = "iperf3"
+      shell = true
+    },
+  ]
 }
 
 config("iperf_config") {
@@ -52,28 +52,10 @@ config("iperf_config") {
   include_dirs = [ "src" ]
 }
 
-config("fuchsia") {
-  include_dirs = [
-    ".",
-    "fuchsia",
-  ]
-  cflags = [
-    "-Wno-implicit-int-float-conversion",
-    "-Wno-newline-eof",
-    "-Wno-pointer-sign",
-  ]
-}
-
 source_set("fuchsia-compat") {
-  sources = [
-    "src/fuchsia/fuchsia-compat.c",
-  ]
-  public_deps = [
-    "//zircon/public/lib/fdio",
-  ]
-  configs += [ ":fuchsia" ]
+  sources = [ "src/fuchsia/fuchsia-compat.c" ]
+  public_deps = [ "//zircon/public/lib/fdio" ]
 }
-
 
 executable("iperf3") {
   sources = [
@@ -86,6 +68,7 @@ executable("iperf3") {
     "src/iperf_locale.c",
     "src/iperf_server_api.c",
     "src/iperf_tcp.c",
+    "src/iperf_time.c",
     "src/iperf_udp.c",
     "src/iperf_util.c",
     "src/main.c",
@@ -95,17 +78,16 @@ executable("iperf3") {
     "src/units.c",
   ]
   defines = [
-    "_POSIX_C_SOURCE=200809L",
     "_BSD_SOURCE",
+    "_POSIX_C_SOURCE=200809L",
   ]
   cflags_c = [
-    "-Wno-sign-compare",
+    "-Wno-format",
+    "-Wno-implicit-int-float-conversion",
     "-Wno-int-conversion",
     "-Wno-pointer-sign",
+    "-Wno-sign-compare",
   ]
-  libs = [
-    "zircon"
-  ]
+  libs = [ "zircon" ]
   deps = [ ":fuchsia-compat" ]
-  configs += [ ":fuchsia" ]
 }
