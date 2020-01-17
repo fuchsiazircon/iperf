@@ -1,4 +1,8 @@
+<<<<<<< HEAD   (f82ab9 [AllN] opt out of implicit-int-float-conversion warning)
 "iperf, Copyright (c) 2014-2018, The Regents of the University of California,
+=======
+"iperf, Copyright (c) 2014-2019, The Regents of the University of California,
+>>>>>>> BRANCH (dfcea9 chore:  iperf-3.7 release engineering tasks.)
 through Lawrence Berkeley National Laboratory (subject to receipt of any 
 required approvals from the U.S. Dept. of Energy).  All rights reserved."
 

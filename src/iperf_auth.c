@@ -95,6 +95,7 @@ int check_authentication(const char *username, const char *password, const time_
         s_username = strtok(buf, ",");
         s_password = strtok(NULL, ",");
         if (strcmp( username, s_username ) == 0 && strcmp( passwordHash, s_password ) == 0){
+<<<<<<< HEAD   (f82ab9 [AllN] opt out of implicit-int-float-conversion warning)
             return 0;
         }
     }
@@ -281,6 +282,201 @@ int decode_auth_setting(int enable_debug, char *authtoken, EVP_PKEY *private_key
     *password = (char *) calloc(21, sizeof(char));
     strncpy(*username, s_username, 20);
     strncpy(*password, s_password, 20);
+=======
+            fclose(ptr_file);
+            return 0;
+        }
+    }
+    fclose(ptr_file);
+    return 3;
+}
+
+
+int Base64Encode(const unsigned char* buffer, const size_t length, char** b64text) { //Encodes a binary safe base 64 string
+    BIO *bio, *b64;
+    BUF_MEM *bufferPtr;
+
+    b64 = BIO_new(BIO_f_base64());
+    bio = BIO_new(BIO_s_mem());
+    bio = BIO_push(b64, bio);
+
+    BIO_set_flags(bio, BIO_FLAGS_BASE64_NO_NL); //Ignore newlines - write everything in one line
+    BIO_write(bio, buffer, length);
+    BIO_flush(bio);
+    BIO_get_mem_ptr(bio, &bufferPtr);
+    *b64text = strndup( (*bufferPtr).data, (*bufferPtr).length );
+    BIO_free_all(bio);
+
+    return (0); //success
+}
+
+size_t calcDecodeLength(const char* b64input) { //Calculates the length of a decoded string
+    size_t len = strlen(b64input), padding = 0;
+    if (b64input[len-1] == '=' && b64input[len-2] == '=') //last two chars are =
+        padding = 2;
+    else if (b64input[len-1] == '=') //last char is =
+        padding = 1;
+
+    return (len*3)/4 - padding;
+}
+
+int Base64Decode(const char* b64message, unsigned char** buffer, size_t* length) { //Decodes a base64 encoded string
+    BIO *bio, *b64;
+
+    int decodeLen = calcDecodeLength(b64message);
+    *buffer = (unsigned char*)malloc(decodeLen + 1);
+    (*buffer)[decodeLen] = '\0';
+
+    bio = BIO_new_mem_buf(b64message, -1);
+    b64 = BIO_new(BIO_f_base64());
+    bio = BIO_push(b64, bio);
+
+    BIO_set_flags(bio, BIO_FLAGS_BASE64_NO_NL); //Do not use newlines to flush buffer
+    *length = BIO_read(bio, *buffer, strlen(b64message));
+    assert(*length == decodeLen); //length should equal decodeLen, else something went horribly wrong
+    BIO_free_all(bio);
+
+    return (0); //success
+}
+
+
+EVP_PKEY *load_pubkey_from_file(const char *file) {
+    BIO *key = NULL;
+    EVP_PKEY *pkey = NULL;
+
+    if (file) {
+      key = BIO_new_file(file, "r");
+      pkey = PEM_read_bio_PUBKEY(key, NULL, NULL, NULL);
+
+      BIO_free(key);
+    }
+    return (pkey);
+}   
+
+EVP_PKEY *load_pubkey_from_base64(const char *buffer) {
+    unsigned char *key = NULL;
+    size_t key_len;
+    Base64Decode(buffer, &key, &key_len);
+
+    BIO* bio = BIO_new(BIO_s_mem());
+    BIO_write(bio, key, key_len);
+    EVP_PKEY *pkey = PEM_read_bio_PUBKEY(bio, NULL, NULL, NULL);
+    return (pkey);
+}
+
+EVP_PKEY *load_privkey_from_file(const char *file) {
+    BIO *key = NULL;
+    EVP_PKEY *pkey = NULL;
+
+    if (file) {
+      key = BIO_new_file(file, "r");
+      pkey = PEM_read_bio_PrivateKey(key, NULL, NULL, NULL);
+
+      BIO_free(key);
+    }
+    return (pkey);
+}
+
+
+int test_load_pubkey_from_file(const char *file){
+    EVP_PKEY *key = load_pubkey_from_file(file);
+    if (key == NULL){
+        return -1;
+    }
+    EVP_PKEY_free(key);
+    return 0;
+}
+
+int test_load_private_key_from_file(const char *file){
+    EVP_PKEY *key = load_privkey_from_file(file);
+    if (key == NULL){
+        return -1;
+    }
+    EVP_PKEY_free(key);
+    return 0;
+}
+
+int encrypt_rsa_message(const char *plaintext, EVP_PKEY *public_key, unsigned char **encryptedtext) {
+    RSA *rsa = NULL;
+    unsigned char *rsa_buffer = NULL, pad = RSA_PKCS1_PADDING;
+    int keysize, encryptedtext_len, rsa_buffer_len;
+
+    rsa = EVP_PKEY_get1_RSA(public_key);
+    keysize = RSA_size(rsa);
+
+    rsa_buffer  = OPENSSL_malloc(keysize * 2);
+    *encryptedtext = (unsigned char*)OPENSSL_malloc(keysize);
+
+    BIO *bioBuff   = BIO_new_mem_buf((void*)plaintext, (int)strlen(plaintext));
+    rsa_buffer_len = BIO_read(bioBuff, rsa_buffer, keysize * 2);
+    encryptedtext_len = RSA_public_encrypt(rsa_buffer_len, rsa_buffer, *encryptedtext, rsa, pad);
+
+    RSA_free(rsa);
+    OPENSSL_free(rsa_buffer);
+    BIO_free(bioBuff);
+
+    return encryptedtext_len;  
+}
+
+int decrypt_rsa_message(const unsigned char *encryptedtext, const int encryptedtext_len, EVP_PKEY *private_key, unsigned char **plaintext) {
+    RSA *rsa = NULL;
+    unsigned char *rsa_buffer = NULL, pad = RSA_PKCS1_PADDING;
+    int plaintext_len, rsa_buffer_len, keysize;
+    
+    rsa = EVP_PKEY_get1_RSA(private_key);
+
+    keysize = RSA_size(rsa);
+    rsa_buffer  = OPENSSL_malloc(keysize * 2);
+    *plaintext = (unsigned char*)OPENSSL_malloc(keysize);
+
+    BIO *bioBuff   = BIO_new_mem_buf((void*)encryptedtext, encryptedtext_len);
+    rsa_buffer_len = BIO_read(bioBuff, rsa_buffer, keysize * 2);
+    plaintext_len = RSA_private_decrypt(rsa_buffer_len, rsa_buffer, *plaintext, rsa, pad);
+
+    RSA_free(rsa);
+    OPENSSL_free(rsa_buffer);
+    BIO_free(bioBuff);
+
+    return plaintext_len;
+}
+
+int encode_auth_setting(const char *username, const char *password, EVP_PKEY *public_key, char **authtoken){
+    time_t t = time(NULL);
+    time_t utc_seconds = mktime(localtime(&t));
+    char text[150];
+    sprintf (text, "user: %s\npwd:  %s\nts:   %ld", username, password, utc_seconds);
+    unsigned char *encrypted = NULL;
+    int encrypted_len;
+    encrypted_len = encrypt_rsa_message(text, public_key, &encrypted);
+    Base64Encode(encrypted, encrypted_len, authtoken);
+    OPENSSL_free(encrypted);
+
+    return (0); //success
+}
+
+int decode_auth_setting(int enable_debug, char *authtoken, EVP_PKEY *private_key, char **username, char **password, time_t *ts){
+    unsigned char *encrypted_b64 = NULL;
+    size_t encrypted_len_b64;
+    Base64Decode(authtoken, &encrypted_b64, &encrypted_len_b64);        
+
+    unsigned char *plaintext = NULL;
+    int plaintext_len;
+    plaintext_len = decrypt_rsa_message(encrypted_b64, encrypted_len_b64, private_key, &plaintext);
+    plaintext[plaintext_len] = '\0';
+    free(encrypted_b64);
+
+    char s_username[20], s_password[20];
+    sscanf ((char *)plaintext,"user: %s\npwd:  %s\nts:   %ld", s_username, s_password, ts);
+    if (enable_debug) {
+        printf("Auth Token Content:\n%s\n", plaintext);
+        printf("Auth Token Credentials:\n--> %s %s\n", s_username, s_password);
+    }
+    *username = (char *) calloc(21, sizeof(char));
+    *password = (char *) calloc(21, sizeof(char));
+    strncpy(*username, s_username, 20);
+    strncpy(*password, s_password, 20);
+    OPENSSL_free(plaintext);
+>>>>>>> BRANCH (dfcea9 chore:  iperf-3.7 release engineering tasks.)
     return (0);
 }
 
