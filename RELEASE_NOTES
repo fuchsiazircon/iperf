@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (f82ab9 [AllN] opt out of implicit-int-float-conversion warning)
 == iperf 3.6 2018-06-25 ==
 
 * Notable user-visible changes
@@ -689,3 +690,5 @@ functionality in iperf 3.1, but not present in 3.0.11 or any earlier
       * Client can now see server results (and vice versa)
   * Reverse mode (-R)
       * Server sends, client receives
+=======
+>>>>>>> BRANCH (dfcea9 chore:  iperf-3.7 release engineering tasks.)

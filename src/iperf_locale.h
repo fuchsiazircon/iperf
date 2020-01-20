@@ -64,10 +64,15 @@ extern const char report_done[] ;
 extern const char report_read_lengths[] ;
 extern const char report_read_length_times[] ;
 extern const char report_bw_header[] ;
+extern const char report_bw_header_bidir[] ;
 extern const char report_bw_retrans_header[] ;
+extern const char report_bw_retrans_header_bidir[] ;
 extern const char report_bw_retrans_cwnd_header[] ;
+extern const char report_bw_retrans_cwnd_header_bidir[] ;
 extern const char report_bw_udp_header[] ;
+extern const char report_bw_udp_header_bidir[] ;
 extern const char report_bw_udp_sender_header[] ;
+extern const char report_bw_udp_sender_header_bidir[] ;
 extern const char report_bw_format[] ;
 extern const char report_bw_retrans_format[] ;
 extern const char report_bw_retrans_cwnd_format[] ;
@@ -98,6 +103,10 @@ extern const char report_receiver[] ;
 extern const char report_sender_not_available_format[];
 extern const char report_sender_not_available_summary_format[];
 extern const char report_receiver_not_available_format[];
+<<<<<<< HEAD   (f82ab9 [AllN] opt out of implicit-int-float-conversion warning)
+=======
+extern const char report_receiver_not_available_summary_format[];
+>>>>>>> BRANCH (dfcea9 chore:  iperf-3.7 release engineering tasks.)
 
 extern const char report_tcpInfo[] ;
 extern const char report_tcpInfo[] ;

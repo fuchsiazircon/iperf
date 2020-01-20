@@ -15,6 +15,7 @@
 #	include <endian.h>
 
 #elif defined(HAVE_ENDIAN_H)
+<<<<<<< HEAD   (f82ab9 [AllN] opt out of implicit-int-float-conversion warning)
 #	include <endian.h>
 
 #elif defined(HAVE_SYS_ENDIAN_H)
@@ -22,8 +23,16 @@
 
 #elif defined(__Fuchsia__)
 
+=======
+>>>>>>> BRANCH (dfcea9 chore:  iperf-3.7 release engineering tasks.)
 #	include <endian.h>
 
+<<<<<<< HEAD   (f82ab9 [AllN] opt out of implicit-int-float-conversion warning)
+=======
+#elif defined(HAVE_SYS_ENDIAN_H)
+#	include <sys/endian.h>
+
+>>>>>>> BRANCH (dfcea9 chore:  iperf-3.7 release engineering tasks.)
 #	if defined(__OpenBSD__)
 
 #		define be16toh(x) betoh16(x)
