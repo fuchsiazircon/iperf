@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5b6d8c1_cbca562f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-13T20:13:15Z",
+      "side": 1,
+      "message": "i don\u0027t think this part is meaningful for the commit history of this repository.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "091a4451764d4140cca27859bba2d3bbb24b09bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39f9324c_749edeef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-13T20:13:15Z",
+      "side": 1,
+      "message": "please wrap at 72",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "091a4451764d4140cca27859bba2d3bbb24b09bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
