@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b20fffc_a4d2d47b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-02-13T21:17:06Z",
+      "side": 1,
+      "message": "Sure, I toned it down now.\nI wanted to give more context to the reviewers, I think I should have added the details to a comment here rather than the commit-message.",
+      "parentUuid": "b5b6d8c1_cbca562f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "091a4451764d4140cca27859bba2d3bbb24b09bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39f9324c_749edeef",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "091a4451764d4140cca27859bba2d3bbb24b09bd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c93c95f5_8e167cc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-02-13T21:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f9324c_749edeef",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "091a4451764d4140cca27859bba2d3bbb24b09bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
