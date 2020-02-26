@@ -27,9 +27,17 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import("//build/host.gni")
 import("//build/package.gni")
 
-package("iperf") {
+group("iperf") {
+  deps = [
+    ":host_tools",
+    ":iperf3",
+  ]
+}
+
+package("iperf3") {
   meta = [
     {
       path = "meta/iperf3.cmx"
@@ -37,7 +45,7 @@ package("iperf") {
     },
   ]
 
-  deps = [ ":iperf3" ]
+  deps = [ ":iperf3_bin" ]
 
   binaries = [
     {
@@ -57,7 +65,8 @@ source_set("fuchsia-compat") {
   public_deps = [ "//zircon/public/lib/fdio" ]
 }
 
-executable("iperf3") {
+executable("iperf3_bin") {
+  output_name = "iperf3"
   sources = [
     "src/cjson.c",
     "src/dscp.c",
@@ -88,6 +97,14 @@ executable("iperf3") {
     "-Wno-pointer-sign",
     "-Wno-sign-compare",
   ]
-  libs = [ "zircon" ]
-  deps = [ ":fuchsia-compat" ]
+  if (is_fuchsia) {
+    libs = [ "zircon" ]
+    deps = [ ":fuchsia-compat" ]
+  }
+}
+
+install_host_tools("host_tools") {
+  deps = [ ":iperf3_bin" ]
+
+  outputs = [ "iperf3" ]
 }
