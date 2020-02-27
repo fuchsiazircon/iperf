@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "083a1675_e63716d2",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-02-27T00:48:18Z",
+      "side": 1,
+      "message": "looks weird to have host_tools as a dependency on the package. Can you extract into a group + package?",
+      "revId": "3b1ee3594a45f8b32f068eae2a36fb00d2163e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
