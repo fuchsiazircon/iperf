@@ -339,7 +339,8 @@ iperf_connect(struct iperf_test *test)
     /* Create and connect the control channel */
     if (test->ctrl_sck < 0)
 	// Create the control channel using an ephemeral port
-	test->ctrl_sck = netdial(test->settings->domain, Ptcp, test->bind_address, 0, test->server_hostname, test->server_port, test->settings->connect_timeout);
+        // TODO for netstack3: use Pudp instead of Ptcp
+        test->ctrl_sck = netdial(test->settings->domain, Pudp /* Ptcp */, test->bind_address, 0, test->server_hostname, test->server_port, test->settings->connect_timeout);
     if (test->ctrl_sck < 0) {
         i_errno = IECONNECT;
         return -1;
@@ -353,6 +354,8 @@ iperf_connect(struct iperf_test *test)
     FD_SET(test->ctrl_sck, &test->read_set);
     if (test->ctrl_sck > test->max_fd) test->max_fd = test->ctrl_sck;
 
+#if 0
+    // TODO for netstakc3: support getsockopt
     int opt;
     socklen_t len;
 
@@ -377,6 +380,7 @@ iperf_connect(struct iperf_test *test)
     if (test->verbose) {
 	printf("Control connection MSS %d\n", test->ctrl_sck_mss);
     }
+#endif
 
     /*
      * If we're doing a UDP test and the block size wasn't explicitly

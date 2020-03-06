@@ -3706,6 +3706,8 @@ iperf_new_stream(struct iperf_test *test, int s, int sender)
     else
         ret = readentropy(sp->buffer, test->settings->blksize);
 
+#if 0
+    // TODO for netstack3: skip calling iperf_init_stream
     if ((ret < 0) || (iperf_init_stream(sp, test) < 0)) {
         close(sp->buffer_fd);
         munmap(sp->buffer, sp->test->settings->blksize);
@@ -3713,6 +3715,7 @@ iperf_new_stream(struct iperf_test *test, int s, int sender)
         free(sp);
         return NULL;
     }
+#endif
     iperf_add_stream(test, sp);
 
     return sp;

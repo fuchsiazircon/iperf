@@ -255,6 +255,9 @@ netannounce(int domain, int proto, char *local, int port)
     }
 
     opt = 1;
+#if 0
+    // TODO for netstack3
+
     // TODO(eyalsoha): Remove this when SO_REUSEADDR is supported.
 #if defined(__Fuchsia__)
     if (setsockopt(s, SOL_SOCKET, SO_REUSEPORT, 
@@ -268,6 +271,7 @@ netannounce(int domain, int proto, char *local, int port)
 	errno = saved_errno;
 	return -1;
     }
+#endif
     /*
      * If we got an IPv6 socket, figure out if it should accept IPv4
      * connections as well.  We do that if and only if no address
@@ -320,6 +324,11 @@ netannounce(int domain, int proto, char *local, int port)
 /* reads 'count' bytes from a socket  */
 /********************************************************************/
 
+#if 1
+// TODO for netstack3
+saved_addr_t saved_addr[MAX_SAVED_ADDR];
+#endif
+
 int
 Nread(int fd, char *buf, size_t count, int prot)
 {
@@ -327,7 +336,37 @@ Nread(int fd, char *buf, size_t count, int prot)
     register size_t nleft = count;
 
     while (nleft > 0) {
+#if 0
+        // TODO for netstack3
         r = read(fd, buf, nleft);
+#else
+        if (saved_addr[fd].enabled) {
+            struct sockaddr_storage t_addr;
+            socklen_t t_addrlen = sizeof(t_addr);
+            r = recvfrom(fd, buf, nleft, 0, (struct sockaddr *)&t_addr, &t_addrlen);
+            if (r < 0) {
+                printf("Nread: recvfrom errno %d\n", errno);
+            }
+            if (r >= 0) {
+                if (saved_addr[fd].init == 0) {
+                    memcpy(&saved_addr[fd].v, &t_addr, t_addrlen);
+                    saved_addr[fd].len = t_addrlen;
+                    saved_addr[fd].init = 1;
+                } else {
+                    if (saved_addr[fd].len != t_addrlen) {
+                        printf("Nread: ctrl_addrlen changed\n");
+                        return NET_HARDERROR;
+                    }
+                    if (memcmp(&saved_addr[fd].v, &t_addr, t_addrlen) != 0) {
+                        printf("Nread: ctrl_addr changed\n");
+                        return NET_HARDERROR;
+                    }
+                }
+            }
+        } else {
+            r = read(fd, buf, nleft);
+        }
+#endif
         if (r < 0) {
             if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK)
                 break;
@@ -354,7 +393,16 @@ Nwrite(int fd, const char *buf, size_t count, int prot)
     register size_t nleft = count;
 
     while (nleft > 0) {
-	r = write(fd, buf, nleft);
+#if 0
+        // TODO for netstack3
+        r = write(fd, buf, nleft);
+#else
+        if (saved_addr[fd].init) {
+            r = sendto(fd, buf, nleft, 0, (const struct sockaddr *)&saved_addr[fd].v, saved_addr[fd].len);
+        } else {
+            r = write(fd, buf, nleft);
+        }
+#endif
 	if (r < 0) {
 	    switch (errno) {
 		case EINTR:

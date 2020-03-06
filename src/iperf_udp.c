@@ -54,6 +54,12 @@
 # define PRIu64		"llu"
 #endif
 
+#if 1
+// TODO for netstack3
+int iperf_udp_listen_count = 0;
+int iperf_udp_connect_count = 0;
+#endif
+
 /* iperf_udp_recv
  *
  * receives the data for UDP
@@ -345,7 +351,8 @@ iperf_udp_accept(struct iperf_test *test)
     int       buf;
     socklen_t len;
     int       sz, s;
-    int	      rc;
+    // TODO for netstack3
+    //    int	      rc;
 
     /*
      * Get the current outstanding socket.  This socket will be used to handle
@@ -364,11 +371,22 @@ iperf_udp_accept(struct iperf_test *test)
         return -1;
     }
 
+#if 0
+    // TODO for netstack3
     if (connect(s, (struct sockaddr *) &sa_peer, len) < 0) {
+        printf("iperf_udp_accept: connect failed (errno=%d)\n", errno);
         i_errno = IESTREAMACCEPT;
         return -1;
     }
+#else
+    saved_addr[s].enabled = 1;
+    memcpy(&saved_addr[s].v, &sa_peer, len);
+    saved_addr[s].len = len;
+    saved_addr[s].init = 1;
+#endif
 
+#if 0
+    // TODO for netstack3
     /* Check and set socket buffer sizes */
     rc = iperf_udp_buffercheck(test, s);
     if (rc < 0)
@@ -389,6 +407,7 @@ iperf_udp_accept(struct iperf_test *test)
 		return rc;
 	}
     }
+#endif
 	
 #if defined(HAVE_SO_MAX_PACING_RATE)
     /* If socket pacing is specified, try it. */
@@ -417,7 +436,14 @@ iperf_udp_accept(struct iperf_test *test)
     /*
      * Create a new "listening" socket to replace the one we were using before.
      */
+#if 0
+    // TODO for netstack3
     test->prot_listener = netannounce(test->settings->domain, Pudp, test->bind_address, test->server_port);
+#else
+    iperf_udp_listen_count++;
+    test->prot_listener = netannounce(test->settings->domain, Pudp, test->bind_address, test->server_port + iperf_udp_listen_count);
+    printf("iperf_udp_accept: netannounce: port %d\n", test->server_port + iperf_udp_listen_count);
+#endif
     if (test->prot_listener < 0) {
         i_errno = IESTREAMLISTEN;
         return -1;
@@ -428,10 +454,18 @@ iperf_udp_accept(struct iperf_test *test)
 
     /* Let the client know we're ready "accept" another UDP "stream" */
     buf = 987654321;		/* any content will work here */
+#if 0
+    // TODO for netstak3
     if (write(s, &buf, sizeof(buf)) < 0) {
         i_errno = IESTREAMWRITE;
         return -1;
     }
+#else
+    if (sendto(s, &buf, sizeof(buf), 0, (struct sockaddr *)&sa_peer, len) < 0) {
+        i_errno = IESTREAMWRITE;
+        return -1;
+    }
+#endif
 
     return s;
 }
@@ -449,17 +483,26 @@ iperf_udp_listen(struct iperf_test *test)
 {
     int s;
 
+#if 0
+    // TODO for netstack3
     if ((s = netannounce(test->settings->domain, Pudp, test->bind_address, test->server_port)) < 0) {
+#else
+    iperf_udp_listen_count++;
+    printf("iperf_udp_listen: netannounce: port %d\n", test->server_port + iperf_udp_listen_count);
+    if ((s = netannounce(test->settings->domain, Pudp, test->bind_address, test->server_port + iperf_udp_listen_count)) < 0) {
+#endif
         i_errno = IESTREAMLISTEN;
         return -1;
     }
-
+#if 1
+    // TODO for netstack3
+    printf("iperf_udp_listen returns fd %d\n", s);
+#endif
     /*
      * The caller will put this value into test->prot_listener.
      */
     return s;
 }
-
 
 /*
  * iperf_udp_connect
@@ -476,7 +519,14 @@ iperf_udp_connect(struct iperf_test *test)
     int rc;
 
     /* Create and bind our local socket. */
+#if 0
+    // TODO for netstack3
     if ((s = netdial(test->settings->domain, Pudp, test->bind_address, test->bind_port, test->server_hostname, test->server_port, -1)) < 0) {
+#else
+    iperf_udp_connect_count++;
+    printf("iperf_udp_connect: port %d\n", test->server_port + iperf_udp_connect_count);
+    if ((s = netdial(test->settings->domain, Pudp, test->bind_address, test->bind_port, test->server_hostname, test->server_port + iperf_udp_connect_count, -1)) < 0) {
+#endif
         i_errno = IESTREAMCONNECT;
         return -1;
     }
