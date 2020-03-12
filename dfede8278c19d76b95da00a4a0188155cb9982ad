@@ -141,6 +141,30 @@
       "revId": "dfede8278c19d76b95da00a4a0188155cb9982ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e756f57d_1ef0f4c6",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-12T22:22:58Z",
+      "side": 1,
+      "message": "OK. I think this could give a bit more detail about why that\u0027s an important note, but it\u0027s fine.",
+      "parentUuid": "43a77e90_5cef5254",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 69
+      },
+      "revId": "dfede8278c19d76b95da00a4a0188155cb9982ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
