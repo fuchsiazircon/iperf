@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "539fbe75_7ca8d293",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-03-12T21:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ba2a1a_72e8ac65",
+      "range": {
+        "startLine": 110,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "dfede8278c19d76b95da00a4a0188155cb9982ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e3263f6_5162dca4",
         "filename": "BUILD.gn",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-12T21:11:22Z",
       "side": 1,
       "message": "this is misleading; we don\u0027t do this because it\u0027s intentional, we do it because it\u0027s convenient and it\u0027s a serious gotcha (because we\u0027re compiling iperf with a configuration intended for fuchsia on a non-fuchsia system).\n\nwe should mention that this is a gotcha, not pretend that it\u0027s intentional.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 69
+      },
+      "revId": "dfede8278c19d76b95da00a4a0188155cb9982ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8c67b3_689d9ed0",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-03-12T21:53:18Z",
+      "side": 1,
+      "message": "The intention of the host build of iperf3 is for testing across host and target and while doing so to keep the iperf3 versions with same capabilities.\n\nI have changed the comment now, please review.",
+      "parentUuid": "5e3263f6_5162dca4",
       "range": {
         "startLine": 111,
         "startChar": 2,
