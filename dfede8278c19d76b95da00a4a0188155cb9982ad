@@ -93,6 +93,30 @@
       "revId": "dfede8278c19d76b95da00a4a0188155cb9982ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b864453f_ac82bf1a",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-03-12T21:59:44Z",
+      "side": 1,
+      "message": "To expand on Tamir\u0027s comment.\nThe thing here is that src/iperf_config.h is classically generated when using iperf\u0027s build scripts. For Fuchsia, we manually craft a src/iperf_config.h instead. As a convenience, we\u0027re using the same configuration for the host, users must keep in mind that iperf3 built by GN will *NOT* behave similarly to iperf3 built from sources (for any host) using the iperf build scripts.",
+      "parentUuid": "4e8c67b3_689d9ed0",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 69
+      },
+      "revId": "dfede8278c19d76b95da00a4a0188155cb9982ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
