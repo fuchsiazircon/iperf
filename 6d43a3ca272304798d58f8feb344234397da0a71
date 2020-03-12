@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9216f773_81574868",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-12T19:55:52Z",
+      "side": 1,
+      "message": "can this be called \"bin\"? no need to stutter.",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "6d43a3ca272304798d58f8feb344234397da0a71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
