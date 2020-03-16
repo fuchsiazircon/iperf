@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "faa93b02_6407bd7c",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-03-16T21:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc010f1a_810f7168",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "d82c42990863191ef07165f8f12858f1f3dc661c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cf40922_cc99d408",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-03-16T21:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd82b4c_6d46f34e",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 57
+      },
+      "revId": "d82c42990863191ef07165f8f12858f1f3dc661c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cec497c_d44e8c99",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-16T20:44:24Z",
       "side": 1,
       "message": "somehow strange for this comment to be far away from the TODO that explains that we only build this on linux given how closely related this comment is to the reason that we can\u0027t build on non-linux.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 50
+      },
+      "revId": "d82c42990863191ef07165f8f12858f1f3dc661c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe937cde_d213fc2d",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-03-16T21:08:33Z",
+      "side": 1,
+      "message": "Agreed. This comment should be moved up now. thanks!",
+      "parentUuid": "2cec497c_d44e8c99",
       "range": {
         "startLine": 109,
         "startChar": 0,
