@@ -67,7 +67,7 @@ config("iperf_config") {
 
 source_set("fuchsia-compat") {
   sources = [ "src/fuchsia/fuchsia-compat.c" ]
-  public_deps = [ "//zircon/public/lib/fdio" ]
+  public_deps = [ "//sdk/lib/fdio" ]
 }
 
 executable("bin") {
