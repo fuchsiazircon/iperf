@@ -107,8 +107,10 @@ executable("bin") {
     "-Wno-sign-compare",
   ]
   if (is_fuchsia) {
-    libs = [ "zircon" ]
-    deps = [ ":fuchsia-compat" ]
+    deps = [
+      ":fuchsia-compat",
+      "//src/zircon/lib/zircon",
+    ]
   }
 
   # TODO(fxb/58162): delete the below and fix compiler warnings
