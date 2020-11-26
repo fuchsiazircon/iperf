@@ -1,14 +1,17 @@
 {
-    "program": {
-        "binary": "bin/iperf3"
-    },
-    "sandbox": {
-        "features": [
-            "isolated-temp"
-        ],
-        "services": [
-            "fuchsia.device.NameProvider",
-            "fuchsia.posix.socket.Provider"
-        ]
-    }
+  "include": [
+    "sdk/lib/diagnostics/syslog/client.shard.cmx"
+  ],
+  "program": {
+    "binary": "bin/iperf3"
+  },
+  "sandbox": {
+    "features": [
+      "isolated-temp"
+    ],
+    "services": [
+      "fuchsia.device.NameProvider",
+      "fuchsia.posix.socket.Provider"
+    ]
+  }
 }
