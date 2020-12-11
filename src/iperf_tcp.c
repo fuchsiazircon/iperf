@@ -259,12 +259,7 @@ iperf_tcp_listen(struct iperf_test *test)
 	}
     }
         opt = 1;
-        // TODO(eyalsoha): Remove this when SO_REUSEADDR is supported.
-#if defined(__Fuchsia__)
-        if (setsockopt(s, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt)) < 0) {
-#else
         if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
-#endif
 	    saved_errno = errno;
             close(s);
 	    freeaddrinfo(res);

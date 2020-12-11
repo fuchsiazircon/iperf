@@ -255,13 +255,7 @@ netannounce(int domain, int proto, char *local, int port)
     }
 
     opt = 1;
-    // TODO(eyalsoha): Remove this when SO_REUSEADDR is supported.
-#if defined(__Fuchsia__)
-    if (setsockopt(s, SOL_SOCKET, SO_REUSEPORT, 
-#else
-    if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, 
-#endif
-		   (char *) &opt, sizeof(opt)) < 0) {
+    if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, (char *) &opt, sizeof(opt)) < 0) {
 	saved_errno = errno;
 	close(s);
 	freeaddrinfo(res);
