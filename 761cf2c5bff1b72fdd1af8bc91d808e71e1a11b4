@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5bd518_48519f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2021-03-10T18:24:44Z",
+      "side": 1,
+      "message": "Can you run netstack_iperf_test for sanity checking ? These are e2e tests, you need to \n`fx set terminal.qemu-x64` for those.",
+      "revId": "761cf2c5bff1b72fdd1af8bc91d808e71e1a11b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
