@@ -28,7 +28,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import("//build/host.gni")
-import("//build/package.gni")
+import("//src/sys/build/components.gni")
 
 group("iperf") {
   deps = [ ":iperf3" ]
@@ -43,22 +43,9 @@ group("iperf") {
   }
 }
 
-package("iperf3") {
-  meta = [
-    {
-      path = "meta/iperf3.cmx"
-      dest = "iperf3.cmx"
-    },
-  ]
-
+fuchsia_shell_package("iperf3") {
+  manifest = "meta/iperf3.cmx"
   deps = [ ":bin" ]
-
-  binaries = [
-    {
-      name = "iperf3"
-      shell = true
-    },
-  ]
 }
 
 config("iperf_config") {
