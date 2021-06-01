@@ -34,6 +34,24 @@
       "parentUuid": "d902f519_f9c3f569",
       "revId": "ab2f1a13a10f2b1a54ffd8fe6bfa6d0f1f6c4af2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ff9b26_dfc70f34",
+        "filename": "OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2021-06-01T18:25:12Z",
+      "side": 1,
+      "message": "OK, that says \"Why did you ask me to own a particular directory?  Probably because we think that you’re using it, based on crawling the build graph and walking GN references backwards.\"\n\nIs that based on some kind of automated analysis?\n\nBetter owners would likely be people on the netstack team who have made changes to this repo, such as iyerm@ and tamird@.",
+      "parentUuid": "99385ec9_f37eedaf",
+      "revId": "ab2f1a13a10f2b1a54ffd8fe6bfa6d0f1f6c4af2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
