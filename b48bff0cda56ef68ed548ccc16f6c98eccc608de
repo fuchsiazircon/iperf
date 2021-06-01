@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a582b9d1_12bb1883",
+        "filename": "OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-01T18:37:47Z",
+      "side": 1,
+      "message": "let\u0027s add toshik@ as well",
+      "revId": "b48bff0cda56ef68ed548ccc16f6c98eccc608de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
