@@ -52,6 +52,24 @@
       "parentUuid": "99385ec9_f37eedaf",
       "revId": "ab2f1a13a10f2b1a54ffd8fe6bfa6d0f1f6c4af2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8595731_08fc7a94",
+        "filename": "OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-06-01T18:34:22Z",
+      "side": 1,
+      "message": "Automated Analysis: https://osscs.corp.google.com/fuchsia/fuchsia/+/master:scripts/owner/suggest_owners.py (added this to docs)\n\nThanks, will change accordingly.",
+      "parentUuid": "66ff9b26_dfc70f34",
+      "revId": "ab2f1a13a10f2b1a54ffd8fe6bfa6d0f1f6c4af2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
