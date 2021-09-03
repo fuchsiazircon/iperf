@@ -94,6 +94,7 @@ executable("bin") {
     "-Wno-sign-compare",
     "-Wno-unused-but-set-parameter",
     "-Wno-unused-but-set-variable",
+    "-Wno-write-strings",
   ]
   if (is_fuchsia) {
     deps = [
