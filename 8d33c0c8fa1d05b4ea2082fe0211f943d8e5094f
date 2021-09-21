@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67aead81_cea7d4bb",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2021-09-21T20:19:43Z",
+      "side": 1,
+      "message": "I would remove this one now.",
+      "revId": "8d33c0c8fa1d05b4ea2082fe0211f943d8e5094f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
