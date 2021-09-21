@@ -83,8 +83,8 @@ executable("bin") {
     "src/units.c",
   ]
   defines = [
-    "_BSD_SOURCE",
-    "_POSIX_C_SOURCE=200809L",
+    "_ALL_SOURCE",
+    "_GNU_SOURCE",
   ]
   cflags_c = [
     "-Wno-format",
