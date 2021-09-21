@@ -83,7 +83,8 @@ executable("bin") {
     "src/units.c",
   ]
   defines = [
-    "_BSD_SOURCE",
+    "_ALL_SOURCE",
+    "_GNU_SOURCE",
     "_POSIX_C_SOURCE=200809L",
   ]
   cflags_c = [
