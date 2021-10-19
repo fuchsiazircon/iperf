@@ -47,6 +47,12 @@
 #include "flowlabel.h"
 #endif /* HAVE_FLOWLABEL */
 
+#if defined(__Fuchsia__)
+#include <lib/trace/event.h>
+#include "trace_fuchsia.h"
+const int trace_flow_per_bytes = 1500;
+#endif
+
 /* iperf_tcp_recv
  *
  * receives the data for TCP
@@ -63,8 +69,19 @@ iperf_tcp_recv(struct iperf_stream *sp)
 
     /* Only count bytes received while we're in the correct state. */
     if (sp->test->state == TEST_RUNNING) {
+#if defined(__Fuchsia__)
+        int last_flow = sp->result->bytes_received / trace_flow_per_bytes;
+#endif
 	sp->result->bytes_received += r;
 	sp->result->bytes_received_this_interval += r;
+#if defined(__Fuchsia__)
+        int flow = sp->result->bytes_received / trace_flow_per_bytes;
+        for (int i = flow - last_flow; i > 0; i--) {
+          TRACE_DURATION_BEGIN("net", "iperf_tcp_recv");
+          TRACE_FLOW_END("net", "stream.recv", trace_incr_rx_flow_id(sp->socket));
+          TRACE_DURATION_END("net", "iperf_tcp_recv");
+        }
+#endif
     }
     else {
 	if (sp->test->debug)
@@ -92,8 +109,19 @@ iperf_tcp_send(struct iperf_stream *sp)
     if (r < 0)
         return r;
 
+#if defined(__Fuchsia__)
+    int last_flow = sp->result->bytes_sent / trace_flow_per_bytes;
+#endif
     sp->result->bytes_sent += r;
     sp->result->bytes_sent_this_interval += r;
+#if defined(__Fuchsia__)
+    int flow = sp->result->bytes_sent / trace_flow_per_bytes;
+    for (int i = flow - last_flow; i > 0; i--) {
+      TRACE_DURATION_BEGIN("net", "iperf_tcp_send");
+      TRACE_FLOW_BEGIN("net", "stream.send", trace_incr_tx_flow_id(sp->socket));
+      TRACE_DURATION_END("net", "iperf_tcp_send");
+    }
+#endif
 
     if (sp->test->debug)
 	printf("sent %d bytes of %d, total %" PRIu64 "\n", r, sp->settings->blksize, sp->result->bytes_sent);
@@ -134,6 +162,9 @@ iperf_tcp_accept(struct iperf_test * test)
         close(s);
     }
 
+#if defined(__Fuchsia__)
+    trace_init_koid(s);
+#endif
     return s;
 }
 
