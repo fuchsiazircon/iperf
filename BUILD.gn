@@ -97,9 +97,19 @@ executable("bin") {
     "-Wno-write-strings",
   ]
   if (is_fuchsia) {
+    sources += [
+      "src/trace_fuchsia.cc",
+      "src/trace_fuchsia.h",
+    ]
     deps = [
       ":fuchsia-compat",
+      "//sdk/fidl/fuchsia.io:fuchsia.io_llcpp",
       "//src/zircon/lib/zircon",
+      "//zircon/system/ulib/async-loop",
+      "//zircon/system/ulib/async-loop:async-loop-default",
+      "//zircon/system/ulib/fidl",
+      "//zircon/system/ulib/trace",
+      "//zircon/system/ulib/trace-provider:trace-provider-with-fdio",
     ]
   }
 
