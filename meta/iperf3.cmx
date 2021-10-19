@@ -11,7 +11,8 @@
         ],
         "services": [
             "fuchsia.device.NameProvider",
-            "fuchsia.posix.socket.Provider"
+            "fuchsia.posix.socket.Provider",
+            "fuchsia.tracing.provider.Registry"
         ]
     }
 }

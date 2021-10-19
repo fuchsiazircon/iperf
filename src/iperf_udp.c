@@ -54,6 +54,11 @@
 # define PRIu64		"llu"
 #endif
 
+#if defined(__Fuchsia__)
+#include <lib/trace/event.h>
+#include "trace_fuchsia.h"
+#endif
+
 /* iperf_udp_recv
  *
  * receives the data for UDP
@@ -77,6 +82,12 @@ iperf_udp_recv(struct iperf_stream *sp)
      */
     if (r <= 0)
         return r;
+
+#if defined(__Fuchsia__)
+    TRACE_DURATION_BEGIN("net", "iperf_udp_recv");
+    TRACE_FLOW_END("net", "datagram.recv", get_rx_flow_id(sp->socket));
+    TRACE_DURATION_END("net", "iperf_udp_recv");
+#endif
 
     /* Only count bytes received while we're in the correct state. */
     if (sp->test->state == TEST_RUNNING) {
@@ -225,6 +236,11 @@ iperf_udp_send(struct iperf_stream *sp)
 	
     }
 
+#if defined(__Fuchsia__)
+    TRACE_DURATION_BEGIN("net", "iperf_udp_send");
+    TRACE_FLOW_BEGIN("net", "datagram.send", get_tx_flow_id(sp->socket));
+    TRACE_DURATION_END("net", "iperf_udp_send");
+#endif
     r = Nwrite(sp->socket, sp->buffer, size, Pudp);
 
     if (r < 0)
@@ -363,6 +379,12 @@ iperf_udp_accept(struct iperf_test *test)
         i_errno = IESTREAMACCEPT;
         return -1;
     }
+
+#if defined(__Fuchsia__)
+    init_flow_koid(s);
+    set_rx_flow_count(s, 1);
+    set_tx_flow_count(s, 1);
+#endif
 
     if (connect(s, (struct sockaddr *) &sa_peer, len) < 0) {
         i_errno = IESTREAMACCEPT;

@@ -49,6 +49,41 @@
 #include "net.h"
 #include "units.h"
 
+#if defined(__Fuchsia__)
+#include <assert.h>
+#include <lib/async-loop/default.h>
+#include <lib/async-loop/loop.h>
+#include <lib/trace-provider/provider.h>
+
+struct {
+    async_loop_t *     async_loop;
+    trace_provider_t * trace_provider;
+} fuchsia_state;
+
+static void
+fuchsia_state_init()
+{
+    zx_status_t status = async_loop_create(&kAsyncLoopConfigNoAttachToCurrentThread,
+                                           &fuchsia_state.async_loop);
+    assert(status == ZX_OK);
+
+    status = async_loop_start_thread(fuchsia_state.async_loop, "loop", NULL);
+    assert(status == ZX_OK);
+
+    async_dispatcher_t * dispatcher = async_loop_get_dispatcher(fuchsia_state.async_loop);
+    fuchsia_state.trace_provider = trace_provider_create_with_fdio(dispatcher);
+    assert(fuchsia_state.trace_provider != NULL);
+}
+
+static void
+fuchsia_state_destroy()
+{
+    if (fuchsia_state.trace_provider)
+        trace_provider_destroy(fuchsia_state.trace_provider);
+
+    async_loop_destroy(fuchsia_state.async_loop);
+}
+#endif /* __Fuchsia__ */
 
 static int run(struct iperf_test *test);
 
@@ -57,6 +92,10 @@ static int run(struct iperf_test *test);
 int
 main(int argc, char **argv)
 {
+#if defined(__Fuchsia__)
+    fuchsia_state_init();
+#endif
+
     struct iperf_test *test;
 
     // XXX: Setting the process affinity requires root on most systems.
@@ -109,6 +148,10 @@ main(int argc, char **argv)
         iperf_errexit(test, "error - %s", iperf_strerror(i_errno));
 
     iperf_free_test(test);
+
+#if defined(__Fuchsia__)
+    fuchsia_state_destroy();
+#endif
 
     return 0;
 }
