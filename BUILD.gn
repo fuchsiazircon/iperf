@@ -92,6 +92,7 @@ executable("bin") {
     "-Wno-int-conversion",
     "-Wno-pointer-sign",
     "-Wno-sign-compare",
+    "-Wno-strict-prototypes",
     "-Wno-unused-but-set-parameter",
     "-Wno-unused-but-set-variable",
     "-Wno-write-strings",
