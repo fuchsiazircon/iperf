@@ -44,7 +44,6 @@ group("iperf") {
 }
 
 fuchsia_shell_package("iperf3") {
-  manifest = "meta/iperf3.cmx"
   deps = [ ":bin" ]
 }
 
