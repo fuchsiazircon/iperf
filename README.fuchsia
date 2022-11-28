@@ -1,3 +1,7 @@
+Name: iperf
+License File: LICENSE
+Description:
+
 Modifications from upstream for Fuchsia compatibility
 -------
 * Use Fuchsia specific random in iperf_util.c
