@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5877f48_0b5b079e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46500
+      },
+      "writtenOn": "2023-07-13T14:50:12Z",
+      "side": 1,
+      "message": "Sorry James, I assumed fuchsia.git OWNERS applied here. Removing you to spare you the spam!",
+      "revId": "e2c5acd899030f58517377365e4bc25b10fff150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
