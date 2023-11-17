@@ -43,6 +43,11 @@ group("iperf") {
   }
 }
 
+fuchsia_package("iperf3_pkg") {
+  package_name = "iperf3"
+  deps = [ ":bin" ]
+}
+
 fuchsia_shell_package("iperf3") {
   deps = [ ":bin" ]
 }
